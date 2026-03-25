@@ -1,0 +1,197 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User profile information including wallet balance and role.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["buyer", "seller", "expert", "admin"] },
+        "walletBalance": { "type": "number" },
+        "pinHash": { "type": "string", "description": "Hashed 4-6 digit PIN for wallet security" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "phoneNumber", "role", "walletBalance"]
+    },
+    "Listing": {
+      "title": "Listing",
+      "description": "A marketplace listing for livestock or crops.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "sellerId": { "type": "string" },
+        "category": { "type": "string", "enum": ["livestock", "crops"] },
+        "subCategory": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "location": { "type": "string" },
+        "images": { "type": "array", "items": { "type": "string" } },
+        "status": { "type": "string", "enum": ["available", "sold", "pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sellerId", "category", "title", "price", "status"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "A financial transaction in the wallet system.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "type": { "type": "string", "enum": ["deposit", "withdrawal", "payment", "refund"] },
+        "amount": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending", "completed", "failed"] },
+        "reference": { "type": "string" },
+        "description": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "type", "amount", "status"]
+    },
+    "ChatRoom": {
+      "title": "ChatRoom",
+      "description": "A conversation between two users.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "participants": { "type": "array", "items": { "type": "string" } },
+        "lastMessage": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["participants"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "A single message within a chat room.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "senderId": { "type": "string" },
+        "text": { "type": "string" },
+        "image": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["senderId", "text"]
+    },
+    "ExpertProfile": {
+      "title": "ExpertProfile",
+      "description": "Detailed profile for veterinary or extension officers.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "specialization": { "type": "string" },
+        "bio": { "type": "string" },
+        "consultationFee": { "type": "number" },
+        "rating": { "type": "number" },
+        "reviewsCount": { "type": "number" }
+      },
+      "required": ["userId", "specialization", "consultationFee"]
+    },
+    "ProfessionalService": {
+      "title": "ProfessionalService",
+      "description": "A professional service offered by the platform.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string", "enum": ["livestock", "crops", "aquaculture"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "cost": { "type": "number" },
+        "whatsAppNumber": { "type": "string" }
+      },
+      "required": ["category", "title", "cost", "whatsAppNumber"]
+    },
+    "EducationTopic": {
+      "title": "EducationTopic",
+      "description": "Educational content for farmers and keepers.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "category": { "type": "string", "enum": ["livestock", "crops", "aquaculture"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "pdfUrl": { "type": "string" },
+        "videoUrl": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "cost": { "type": "number" }
+      },
+      "required": ["category", "title", "description"]
+    },
+    "JobListing": {
+      "title": "JobListing",
+      "description": "A job or worker listing.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "type": { "type": "string", "enum": ["job", "worker"] },
+        "sector": { "type": "string", "enum": ["livestock", "crops", "aquaculture", "other"] },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "location": { "type": "string" },
+        "salary": { "type": "string" },
+        "contactInfo": { "type": "string" },
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "sector", "title", "description", "location", "contactInfo", "userId"]
+    },
+    "PublicProfile": {
+      "title": "PublicProfile",
+      "description": "Non-sensitive user information for public display.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["buyer", "seller", "expert", "admin"] },
+        "photoURL": { "type": "string" }
+      },
+      "required": ["uid", "displayName", "role"]
+    },
+    "Commission": {
+      "title": "Commission",
+      "description": "Platform earnings from transactions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "sourceType": { "type": "string", "enum": ["marketplace", "service", "education"] },
+        "amount": { "type": "number" },
+        "percentage": { "type": "number" },
+        "sellerId": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["transactionId", "sourceType", "amount", "percentage"]
+    },
+    "Booking": {
+      "title": "Booking",
+      "description": "A booking for an expert service.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "expertId": { "type": "string" },
+        "buyerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "completed"] },
+        "scheduledAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["expertId", "buyerId", "status", "scheduledAt", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "User", "description": "User profiles" },
+    "/publicProfiles/{userId}": { "schema": "PublicProfile", "description": "Public user profiles" },
+    "/listings/{listingId}": { "schema": "Listing", "description": "Marketplace listings" },
+    "/transactions/{transactionId}": { "schema": "Transaction", "description": "Wallet transactions" },
+    "/commissions/{commissionId}": { "schema": "Commission", "description": "Platform commissions" },
+    "/chatRooms/{roomId}": { "schema": "ChatRoom", "description": "Chat rooms" },
+    "/chatRooms/{roomId}/messages/{messageId}": { "schema": "ChatMessage", "description": "Messages in a room" },
+    "/expertProfiles/{userId}": { "schema": "ExpertProfile", "description": "Expert details" },
+    "/professionalServices/{serviceId}": { "schema": "ProfessionalService", "description": "Professional services" },
+    "/educationTopics/{topicId}": { "schema": "EducationTopic", "description": "Educational topics" },
+    "/jobListings/{jobId}": { "schema": "JobListing", "description": "Job and worker listings" },
+    "/bookings/{bookingId}": { "schema": "Booking", "description": "Expert service bookings" }
+  }
+}

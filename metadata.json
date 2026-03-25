@@ -1,0 +1,7 @@
+{
+  "name": "Agro Mifugo",
+  "description": "A Swahili-based digital marketplace platform connecting farmers, livestock keepers, and buyers in Tanzania with integrated secure wallet and expert services.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}
